@@ -1,0 +1,2 @@
+Hello, this is written from Java!
+File handling is easy.
