@@ -17,15 +17,36 @@ public class HotelFrame extends JFrame {
     private JTextField roomNoField, guestNameField, phoneField, addressField;
 
     public HotelFrame() {
-        setTitle("Advanced Hotel Management System");
-        setSize(1100, 700);
+        setTitle("HOTEL ROOM BOOKING SYSTEM");
+        setSize(1100, 750);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
+        getContentPane().setBackground(new Color(245, 245, 245)); // হালকা ধূসর ব্যাকগ্রাউন্ড
 
         // ==========================================
-        // ১. বাম দিকের প্যানেল (টেবিল এবং লগ)
+        // ১. হেডার প্যানেল (উপরে লাল রঙের টাইটেল বার)
         // ==========================================
+        JPanel headerPanel = new JPanel();
+        headerPanel.setBackground(new Color(192, 57, 43)); // গাঢ় লাল রঙ
+        headerPanel.setPreferredSize(new Dimension(0, 70));
+
+        JLabel titleLabel = new JLabel("HOTEL ROOM BOOKING SYSTEM");
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 28));
+        titleLabel.setForeground(Color.WHITE); // সাদা টেক্সট
+        headerPanel.add(titleLabel);
+
+        add(headerPanel, BorderLayout.NORTH);
+
+        // ==========================================
+        // ২. মূল কন্টেন্ট প্যানেল (মাঝখানে)
+        // ==========================================
+        JPanel mainContentPanel = new JPanel(new BorderLayout(10, 10));
+        mainContentPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        mainContentPanel.setBackground(new Color(245, 245, 245));
+
+        // --- বাম দিকের প্যানেল (টেবিল এবং লগ) ---
         JPanel leftPanel = new JPanel(new BorderLayout(5, 5));
+        leftPanel.setBackground(new Color(245, 245, 245));
         
         String[] columns = {"Room No", "Room Type", "Price", "Status", "Guest Name"};
         tableModel = new DefaultTableModel(columns, 0) {
@@ -35,7 +56,9 @@ public class HotelFrame extends JFrame {
             }
         };
         roomTable = new JTable(tableModel);
-        roomTable.setRowHeight(25);
+        roomTable.setRowHeight(30);
+        roomTable.setFont(new Font("Arial", Font.PLAIN, 14));
+        roomTable.getTableHeader().setFont(new Font("Arial", Font.BOLD, 14));
         
         // কালার লজিক (Available = Green, Booked = Red, Reserved = Blue)
         roomTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
@@ -59,62 +82,74 @@ public class HotelFrame extends JFrame {
             }
         });
         
-        leftPanel.add(new JScrollPane(roomTable), BorderLayout.CENTER);
+        JScrollPane tableScrollPane = new JScrollPane(roomTable);
+        tableScrollPane.setBorder(BorderFactory.createTitledBorder(null, "Room Status Board", 0, 0, new Font("Arial", Font.BOLD, 14)));
+        leftPanel.add(tableScrollPane, BorderLayout.CENTER);
 
         logArea = new JTextArea();
         logArea.setEditable(false);
         logArea.setFont(new Font("Monospaced", Font.PLAIN, 14));
+        logArea.setBackground(new Color(250, 250, 250));
         JScrollPane logScrollPane = new JScrollPane(logArea);
         logScrollPane.setPreferredSize(new Dimension(0, 150));
-        logScrollPane.setBorder(BorderFactory.createTitledBorder("Activity Log"));
+        logScrollPane.setBorder(BorderFactory.createTitledBorder(null, "HOTEL DATA LOG", 0, 0, new Font("Arial", Font.BOLD, 14)));
         leftPanel.add(logScrollPane, BorderLayout.SOUTH);
 
-        add(leftPanel, BorderLayout.CENTER);
+        mainContentPanel.add(leftPanel, BorderLayout.CENTER);
 
-        // ==========================================
-        // ২. ডান দিকের প্যানেল (কন্ট্রোল প্যানেল)
-        // ==========================================
+        // --- ডান দিকের প্যানেল (ফর্ম এবং বাটন) ---
         JPanel rightPanel = new JPanel();
         rightPanel.setLayout(new BoxLayout(rightPanel, BoxLayout.Y_AXIS));
-        rightPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        rightPanel.setPreferredSize(new Dimension(300, 0));
+        rightPanel.setBackground(new Color(245, 245, 245));
+        rightPanel.setPreferredSize(new Dimension(340, 0));
 
         // ফর্ম প্যানেল
         JPanel formPanel = new JPanel(new GridLayout(8, 1, 5, 5));
-        formPanel.setBorder(BorderFactory.createTitledBorder("Guest Details"));
+        formPanel.setBackground(Color.WHITE);
+        formPanel.setBorder(BorderFactory.createTitledBorder(null, "GUEST DETAILS", 0, 0, new Font("Arial", Font.BOLD, 14)));
+        formPanel.setPreferredSize(new Dimension(300, 250));
 
-        formPanel.add(new JLabel("Room Number:"));
+        Font labelFont = new Font("Arial", Font.BOLD, 12);
+        
+        JLabel lblRoom = new JLabel("Room Number:");
+        lblRoom.setFont(labelFont);
+        formPanel.add(lblRoom);
         roomNoField = new JTextField();
+        roomNoField.setBorder(BorderFactory.createLineBorder(Color.GRAY));
         formPanel.add(roomNoField);
 
-        formPanel.add(new JLabel("Guest Name:"));
+        JLabel lblName = new JLabel("Guest Name:");
+        lblName.setFont(labelFont);
+        formPanel.add(lblName);
         guestNameField = new JTextField();
+        guestNameField.setBorder(BorderFactory.createLineBorder(Color.GRAY));
         formPanel.add(guestNameField);
 
-        formPanel.add(new JLabel("Phone Number:"));
+        JLabel lblPhone = new JLabel("Phone Number:");
+        lblPhone.setFont(labelFont);
+        formPanel.add(lblPhone);
         phoneField = new JTextField();
+        phoneField.setBorder(BorderFactory.createLineBorder(Color.GRAY));
         formPanel.add(phoneField);
 
-        formPanel.add(new JLabel("Address:"));
+        JLabel lblAddr = new JLabel("Address:");
+        lblAddr.setFont(labelFont);
+        formPanel.add(lblAddr);
         addressField = new JTextField();
+        addressField.setBorder(BorderFactory.createLineBorder(Color.GRAY));
         formPanel.add(addressField);
 
         rightPanel.add(formPanel);
         rightPanel.add(Box.createRigidArea(new Dimension(0, 20)));
 
-        // বাটন প্যানেল
-        JPanel buttonPanel = new JPanel(new GridLayout(4, 1, 10, 10));
+        // বাটন প্যানেল (কালারফুল বাটন)
+        JPanel buttonPanel = new JPanel(new GridLayout(4, 1, 10, 15));
+        buttonPanel.setBackground(new Color(245, 245, 245));
         
-        JButton bookButton = new JButton("Book Room");
-        bookButton.setBackground(new Color(255, 200, 200)); // Light Red
-        
-        JButton reserveButton = new JButton("Reserve Room");
-        reserveButton.setBackground(new Color(200, 220, 255)); // Light Blue
-
-        JButton checkoutButton = new JButton("Check Out Room");
-        checkoutButton.setBackground(new Color(200, 255, 200)); // Light Green
-        
-        JButton refreshButton = new JButton("Refresh List");
+        JButton bookButton = createStyledButton("BOOK ROOM", new Color(46, 204, 113)); // সবুজ
+        JButton reserveButton = createStyledButton("RESERVE ROOM", new Color(52, 152, 219)); // নীল
+        JButton checkoutButton = createStyledButton("CHECK OUT", new Color(192, 57, 43)); // লাল
+        JButton refreshButton = createStyledButton("REFRESH LIST", new Color(149, 165, 166)); // ধূসর
 
         buttonPanel.add(bookButton);
         buttonPanel.add(reserveButton);
@@ -122,20 +157,15 @@ public class HotelFrame extends JFrame {
         buttonPanel.add(refreshButton);
         rightPanel.add(buttonPanel);
 
-        add(rightPanel, BorderLayout.EAST);
+        mainContentPanel.add(rightPanel, BorderLayout.EAST);
+        add(mainContentPanel, BorderLayout.CENTER);
 
         // ==========================================
         // ৩. বাটনের কাজ (Action Listeners)
         // ==========================================
+        bookButton.addActionListener(e -> processAction("Book"));
+        reserveButton.addActionListener(e -> processAction("Reserve"));
         
-        bookButton.addActionListener(e -> {
-            processAction("Book");
-        });
-
-        reserveButton.addActionListener(e -> {
-            processAction("Reserve");
-        });
-
         checkoutButton.addActionListener(e -> {
             try {
                 int roomNo = Integer.parseInt(roomNoField.getText());
@@ -172,6 +202,19 @@ public class HotelFrame extends JFrame {
         setVisible(true);
     }
 
+    // কাস্টম বাটন তৈরির মেথড
+    private JButton createStyledButton(String text, Color bgColor) {
+        JButton button = new JButton(text);
+        button.setBackground(bgColor);
+        button.setForeground(Color.WHITE);
+        button.setFont(new Font("Arial", Font.BOLD, 14));
+        button.setFocusPainted(false);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        return button;
+    }
+
     private void processAction(String actionType) {
         try {
             int roomNo = Integer.parseInt(roomNoField.getText());
@@ -187,14 +230,10 @@ public class HotelFrame extends JFrame {
             boolean success = false;
             if (actionType.equals("Book")) {
                 success = service.bookRoom(roomNo, guest, phone, address);
-                if (success) {
-                    logArea.append("SUCCESS: Room " + roomNo + " BOOKED for " + guest + ".\n");
-                }
+                if (success) logArea.append("SUCCESS: Room " + roomNo + " BOOKED for " + guest + ".\n");
             } else if (actionType.equals("Reserve")) {
                 success = service.reserveRoom(roomNo, guest, phone, address);
-                if (success) {
-                    logArea.append("SUCCESS: Room " + roomNo + " RESERVED for " + guest + ".\n");
-                }
+                if (success) logArea.append("SUCCESS: Room " + roomNo + " RESERVED for " + guest + ".\n");
             }
 
             if (success) {
